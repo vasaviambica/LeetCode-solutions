@@ -2,7 +2,7 @@ class Solution:
     def matrixReshape(self, mat: List[List[int]], r: int, c: int) -> List[List[int]]:
         m=len(mat)
         n=len(mat[0])
-        res=[[0]*c for _ in range(r)]
+        res=[[0]*c for j in range(r)]
         if m*n!=r*c:
             return mat
         else:
