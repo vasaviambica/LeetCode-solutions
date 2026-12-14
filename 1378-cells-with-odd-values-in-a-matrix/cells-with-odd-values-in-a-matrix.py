@@ -1,13 +1,14 @@
-class Solution(object):
-    def oddCells(self, m, n, indices):
-        row = [0] * m
-        col = [0] * n
-        for r, c in indices:
-            row[r] += 1
-            col[c] += 1
-        count = 0
+class Solution:
+    def oddCells(self, m: int, n: int, indices: list[list[int]]) -> int:
+        mat = [[0] * n for _ in range(m)]
+        for i, j in indices:
+            for x in range(n):
+                mat[i][x] += 1
+            for x in range(m):
+                mat[x][j] += 1
+        c = 0
         for i in range(m):
             for j in range(n):
-                if (row[i] + col[j]) % 2 != 0:
-                    count += 1
-        return count
+                if mat[i][j] % 2 != 0:
+                    c += 1
+        return c
